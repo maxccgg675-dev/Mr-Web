@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MR WEB | Portfolio</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;background:#0b0b0b;color:white}
+nav{position:fixed;top:0;width:100%;padding:16px 25px;background:rgba(11,11,11,.96);display:flex;justify-content:space-between;align-items:center;z-index:1000;border-bottom:1px solid #222;backdrop-filter:blur(10px)}
+.logo{display:flex;align-items:center;gap:10px;color:white;text-decoration:none;font-size:18px;font-weight:bold;letter-spacing:2px}
+.logo-box{width:38px;height:38px;background:white;color:#000;display:flex;align-items:center;justify-content:center;border-radius:9px;font-size:14px;font-weight:900}
+.nav-links{display:flex;gap:20px}.nav-links a{color:#ddd;text-decoration:none;font-size:13px;font-weight:bold}.nav-links a:hover{color:white}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 25px 70px;background:radial-gradient(circle at top,#3b3b3b,#0b0b0b 60%)}
+.hero-content{max-width:900px}.hero-label{color:#888;font-size:13px;font-weight:bold;letter-spacing:5px;margin-bottom:25px}
+.hero h1{font-size:76px;line-height:1.05;margin:0;letter-spacing:4px}.hero h1 span{color:#777}
+.hero-subtitle{font-size:24px;font-weight:bold;margin-top:25px}.hero-text{max-width:680px;margin:25px auto 0;color:#999;font-size:18px;line-height:1.8}
+.button{display:inline-block;margin-top:30px;padding:16px 30px;background:white;color:#000;text-decoration:none;border-radius:10px;font-weight:bold;transition:.3s}.button:hover{transform:translateY(-5px)}
+section{max-width:1100px;margin:auto;padding:100px 30px}section h2{font-size:42px;margin-bottom:15px}.section-intro{color:#888;font-size:18px;line-height:1.7;margin-bottom:45px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:30px}.about-card{background:#181818;padding:35px;border-radius:20px;border:1px solid #292929}.about-icon{width:90px;height:90px;border-radius:50%;background:#303030;display:flex;align-items:center;justify-content:center;font-size:40px;margin-bottom:25px}.about-card h3{font-size:27px}.about-card p{color:#999;line-height:1.8}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.service{background:#181818;padding:30px;border-radius:18px;border:1px solid #292929;transition:.3s}.service:hover{transform:translateY(-8px);border-color:#555}.service-icon{font-size:35px;margin-bottom:20px}.service h3{margin-top:0;font-size:22px}.service p{color:#999;line-height:1.7}
+.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.package{position:relative;background:#181818;padding:35px;border-radius:20px;border:1px solid #292929;transition:.3s}.package:hover{transform:translateY(-8px);border-color:#555}.package-icon{font-size:40px;margin-bottom:20px}.package h3{font-size:25px;margin:0 0 15px}.package-description{color:#999;line-height:1.7;min-height:80px}.package ul{list-style:none;padding:0;margin:25px 0}.package li{color:#bbb;padding:8px 0}.package-price{font-size:20px;font-weight:bold;margin-top:25px}.featured{border-color:#777}.popular{position:absolute;top:20px;right:20px;background:white;color:#000;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:bold;letter-spacing:1px}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}.project{background:#181818;border-radius:20px;overflow:hidden;border:1px solid #292929;transition:.4s}.project:hover{transform:translateY(-8px);border-color:#555}.project-preview{height:230px;display:flex;align-items:center;justify-content:center;font-size:70px;background:linear-gradient(135deg,#333,#111)}.project-content{padding:30px}.project-content h3{font-size:25px;margin-top:0}.project-content p{color:#999;line-height:1.7}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.tag{background:#292929;color:#bbb;padding:7px 12px;border-radius:20px;font-size:12px}.project-button{display:inline-block;margin-top:20px;padding:12px 20px;background:white;color:#000;text-decoration:none;border-radius:8px;font-weight:bold}
+.case-study{background:linear-gradient(135deg,#181818,#101010);border:1px solid #292929;border-radius:25px;padding:45px;margin-top:40px}.case-label{color:#777;font-size:12px;font-weight:bold;letter-spacing:4px}.case-study h3{font-size:36px;margin:15px 0}.case-study p{color:#999;line-height:1.8;font-size:17px}.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}.case-box{background:#222;padding:25px;border-radius:15px}.case-box strong{display:block;margin-bottom:10px}.case-box span{color:#888;line-height:1.6}
+.contact{text-align:center;background:radial-gradient(circle at top,#333,#181818 65%);padding:70px 30px;border-radius:25px;border:1px solid #292929}.contact-label{color:#888;letter-spacing:4px;font-size:13px;font-weight:bold}.contact h2{font-size:45px;margin:12px 0}.contact p{max-width:600px;margin:auto;color:#999;line-height:1.8}
+footer{text-align:center;padding:45px;color:#666;border-top:1px solid #222}
+#topButton{position:fixed;right:20px;bottom:20px;width:50px;height:50px;border:none;border-radius:50%;background:white;color:#000;font-size:22px;font-weight:bold;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:999}
+#topButton.show{opacity:1;pointer-events:auto}#topButton:hover{transform:translateY(-5px)}
+@media(max-width:700px){nav{padding:12px}.logo{font-size:14px}.logo-box{width:34px;height:34px}.nav-links{gap:6px}.nav-links a{font-size:8px}.hero h1{font-size:45px}.hero-subtitle{font-size:20px}.hero-text{font-size:16px}section{padding:80px 20px}section h2{font-size:34px}.about,.services,.packages,.projects{grid-template-columns:1fr}.case-study{padding:25px}.case-study h3{font-size:28px}.case-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+<a class="logo" href="#start"><span class="logo-box">MR</span>WEB</a>
+<div class="nav-links">
+<a href="#start">Start</a>
+<a href="#ueber-mich">Über mich</a>
+<a href="#leistungen">Leistungen</a>
+<a href="#pakete">Pakete</a>
+<a href="#projekte">Projekte</a>
+<a href="#kontakt">Kontakt</a>
+</div>
+</nav>
+
+<header class="hero" id="start">
+<div class="hero-content">
+<div class="hero-label">MR WEB</div>
+<h1>DEINE IDEE.<br>DEINE WEBSITE<span>.</span></h1>
+<p class="hero-subtitle">Modern. Professionell. Auf den Punkt.</p>
+<p class="hero-text">MR WEB entwickelt moderne Websites, die Eindruck hinterlassen – für Unternehmen, Projekte und persönliche Ideen.</p>
+<a class="button" href="#projekte">Projekte ansehen</a>
+</div>
+</header>
+
+<section id="ueber-mich">
+<h2>Über mich</h2>
+<p class="section-intro">Hinter MR WEB steht Max.</p>
+<div class="about">
+<div class="about-card"><div class="about-icon">👨‍💻</div><h3>Max</h3><p>Gründer von MR WEB.</p></div>
+<div class="about-card"><h3>Meine Mission</h3><p>Ich entwickle moderne Websites und lerne jeden Tag neue Technologien. Mein Ziel ist es, aus Ideen funktionierende und ansprechende Websites zu machen.</p></div>
+</div>
+</section>
+
+<section id="leistungen">
+<h2>Leistungen</h2>
+<p class="section-intro">Was MR WEB für dein Projekt entwickeln kann.</p>
+<div class="services">
+<div class="service"><div class="service-icon">🌐</div><h3>Webdesign</h3><p>Moderne Designs, klare Strukturen und ein professioneller Auftritt.</p></div>
+<div class="service"><div class="service-icon">💻</div><h3>Website-Entwicklung</h3><p>Websites mit HTML, CSS und JavaScript, die funktionieren und gut aussehen.</p></div>
+<div class="service"><div class="service-icon">📱</div><h3>Responsive Design</h3><p>Optimiert für Smartphone, Tablet und Computer.</p></div>
+</div>
+</section>
+
+<section id="pakete">
+<h2>Pakete</h2>
+<p class="section-intro">Klare Lösungen für unterschiedliche Projekte.</p>
+<div class="packages">
+<div class="package"><div class="package-icon">🌱</div><h3>STARTER</h3><p class="package-description">Perfekt für eine einfache Website oder Landingpage.</p><ul><li>✓ 1 Landingpage</li><li>✓ Modernes Design</li><li>✓ Smartphone & Tablet</li><li>✓ Kontaktbereich</li></ul><div class="package-price">Zum Üben</div></div>
+<div class="package featured"><div class="popular">BELIEBT</div><div class="package-icon">🚀</div><h3>BUSINESS</h3><p class="package-description">Für Unternehmen, Projekte und professionelle Auftritte.</p><ul><li>✓ Mehrere Bereiche</li><li>✓ Individuelles Design</li><li>✓ Kontaktformular</li><li>✓ Responsive Design</li></ul><div class="package-price">Auf Anfrage</div></div>
+<div class="package"><div class="package-icon">💎</div><h3>PREMIUM</h3><p class="package-description">Für größere Projekte mit zusätzlichen Funktionen.</p><ul><li>✓ Komplette Website</li><li>✓ Individuelles Design</li><li>✓ Erweiterte Funktionen</li><li>✓ Persönliche Anpassungen</li></ul><div class="package-price">Auf Anfrage</div></div>
+</div>
+</section>
+
+<section id="projekte">
+<h2>Projekte</h2>
+<p class="section-intro">Ein kleiner Einblick in meine bisherigen Arbeiten.</p>
+<div class="projects">
+<div class="project"><div class="project-preview">💈</div><div class="project-content"><h3>Urban Cuts</h3><p>Moderne Website für einen fiktiven Friseursalon. Mit Leistungen, Preisen, Galerie und Terminformular.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div><a class="project-button" href="#urban-cuts">Projekt ansehen</a></div></div>
+<div class="project"><div class="project-preview">🚀</div><div class="project-content"><h3>MR WEB Portfolio</h3><p>Meine persönliche Portfolio-Website. Hier zeige ich meine Fähigkeiten, Projekte und Entwicklung.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Responsive Design</span></div><a class="project-button" href="#start">Zur Website</a></div></div>
+</div>
+
+<div class="case-study" id="urban-cuts">
+<div class="case-label">CASE STUDY</div>
+<h3>Urban Cuts</h3>
+<p>Für dieses Projekt wurde eine moderne Website für einen fiktiven Friseursalon entwickelt. Der Fokus liegt auf einem klaren Design, einfacher Navigation und einer schnellen Termin-Anfrage.</p>
+<div class="case-grid">
+<div class="case-box"><strong>🎯 Ziel</strong><span>Einen modernen und professionellen Online-Auftritt erstellen.</span></div>
+<div class="case-box"><strong>💻 Umsetzung</strong><span>HTML, CSS und JavaScript mit responsive Design.</span></div>
+<div class="case-box"><strong>🚀 Ergebnis</strong><span>Startseite, Leistungen, Preise, Galerie und Terminformular.</span></div>
+</div>
+<a class="button" href="#start">Zurück nach oben</a>
+</div>
+</section>
+
+<section id="kontakt">
+<div class="contact">
+<p class="contact-label">MR WEB</p>
+<h2>Deine Idee?</h2>
+<p>Du hast eine Idee für eine Website?<br>Lass uns daraus etwas Modernes machen.</p>
+<a class="button" href="mailto:deine-email@example.com">🚀 Projekt starten</a>
+</div>
+</section>
+
+<footer>
+<strong>MR WEB</strong><br><br>
+Deine Idee. Deine Website.<br><br>
+© 2026 MR WEB | Max
+</footer>
+
+<button id="topButton" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const topButton=document.getElementById("topButton");
+window.addEventListener("scroll",function(){
+if(window.scrollY>500){topButton.classList.add("show")}
+else{topButton.classList.remove("show")}
+});
+</script>
+
+</body>
+</html>
